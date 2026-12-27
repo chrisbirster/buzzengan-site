@@ -1,0 +1,64 @@
+/* Paint the selected border over both adjacent fields without stealing a click. */
+#site-targets path {
+  stroke-linejoin: round;
+  fill: none;
+}
+#site-targets .inactive-meadow {
+  fill: #193a2a32;
+}
+#site-targets .eligible-meadow {
+  stroke: #fff6b0;
+  stroke-width: 4;
+  stroke-dasharray: 12 7;
+}
+#site-targets .picked-shadow {
+  stroke: #164638;
+  stroke-width: 10;
+}
+#site-targets .picked-meadow {
+  stroke: #ffdc56;
+  stroke-width: 5.5;
+  fill: #fff29a20;
+}
+.select-plot[data-eligible]:is(:hover, :focus-visible) {
+  fill: #fff8bc45;
+  stroke: #194830;
+  stroke-width: 7;
+}
+
+/* The closest two markers are just over 42 board units apart. */
+.site-target {
+  --ring: #ffe065;
+  --rim: #154731;
+  pointer-events: all;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+.site-target.mower {
+  --ring: #ffc489;
+  --rim: #953714;
+}
+.site-rim,
+.site-ring {
+  fill: none;
+}
+.site-rim {
+  stroke: var(--rim);
+  stroke-width: 5;
+}
+.site-ring {
+  stroke: var(--ring);
+  stroke-width: 2.5;
+}
+.site-target:is(:hover, :focus-visible) .site-rim {
+  stroke: #103b2a;
+  stroke-width: 8;
+}
+.site-target:is(:hover, :focus-visible) .site-ring {
+  stroke: white;
+  stroke-width: 4;
+}
+.site-target:active .site-ring {
+  fill: #ffdd5b70;
+}

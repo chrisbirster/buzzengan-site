@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183f33" />
+    <meta
+      name="description"
+      content="Play Buzzengan, a meadow strategy game for four bee colonies. Test flowers, build juice pumps and earn Honey Dollars against friends or bots."
+    />
+    <title>Buzzengan · Play against bots</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./targets.css" />
+    <link rel="stylesheet" href="./solo.css" />
+    <link rel="stylesheet" href="./setup.css" />
+    <link rel="stylesheet" href="./online.css" />
+    <link rel="icon" href="./bee.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand"><span id="logo"></span>Buzzengan</div>
+        <div class="modes" role="navigation" aria-label="Game mode">
+          <a href="./" id="human-mode">Play</a>
+          <a href="?mode=online" id="online-mode">Online</a>
+          <a href="?mode=sim" id="sim-mode">Simulator</a>
+        </div>
+        <button class="gold" id="new-game" data-icon="dice" aria-label="New game">New game</button>
+        <nav aria-label="Simulation actions" hidden>
+          <button id="batch" aria-label="Run batch" title="Run batch" data-icon="batch">
+            <span>Run batch</span>
+          </button>
+          <button id="settings" aria-label="Settings" title="Settings" data-icon="settings">
+            <span>Settings</span>
+          </button>
+          <button
+            class="gold"
+            id="new"
+            data-icon="dice"
+            title="Generate a new seed with these settings"
+          >
+            <span>New match</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <section id="lobby" class="wrap card" aria-label="Online play" hidden>
+      <div class="garden-party" aria-hidden="true"></div>
+      <div class="room-form">
+        <div id="room-step"></div>
+        <div id="room-note" role="status"></div>
+        <p class="privacy">
+          Play with people you trust. PeerJS helps browsers connect and may relay traffic. Other
+          players may see your IP address. The host must keep this tab open.
+        </p>
+      </div>
+    </section>
+    <div class="wrap" role="status" id="live-note" hidden></div>
+    <main class="wrap">
+      <section class="field card" aria-label="Match player">
+        <div class="bar">
+          <h1>Clover Meadow</h1>
+          <button
+            id="guide"
+            class="icon-btn"
+            title="Field guide"
+            aria-label="Field guide"
+            data-icon="info"
+          ></button>
+          <div class="spacer"></div>
+          <span id="whose-turn"></span>
+          <label class="reveal" hidden
+            ><input type="checkbox" id="reveal" /><span class="track"></span>Reveal nectar</label
+          >
+          <button
+            id="expand"
+            class="icon-btn"
+            title="Expand board"
+            aria-label="Expand board"
+            data-icon="expand"
+          ></button>
+        </div>
+        <div id="map">
+          <div id="art"></div>
+          <div id="tooltip" hidden></div>
+          <div id="outcome" hidden></div>
+        </div>
+        <div id="command" aria-live="polite" aria-atomic="true"></div>
+        <div id="save-note" role="status" hidden></div>
+        <div class="transport" hidden>
+          <div class="timeline">
+            <strong id="turn"></strong>
+            <input id="seek" type="range" aria-label="Seek to turn" min="0" value="0" />
+            <span id="duration" title="Estimated game time from seconds per turn"></span>
+          </div>
+          <div class="controls">
+            <div id="status"></div>
+            <div class="playback">
+              <button
+                id="reset"
+                title="Restart"
+                aria-label="Restart"
+                data-icon="reset"
+                class="icon-btn"
+              ></button>
+              <button
+                id="prev"
+                title="Previous turn (←)"
+                aria-label="Previous turn"
+                data-icon="prev"
+                class="icon-btn"
+              ></button>
+              <button id="play" title="Play or pause (space)"></button>
+              <button
+                id="step"
+                title="Next turn (→)"
+                aria-label="Next turn"
+                data-icon="step"
+                class="icon-btn"
+              ></button>
+              <label class="speed"
+                ><select id="speed" aria-label="Playback speed">
+                  <option value=".5">0.5×</option>
+                  <option selected value="1">1×</option>
+                  <option value="2">2×</option>
+                  <option value="4">4×</option>
+                  <option value="8">8×</option>
+                </select></label
+              >
+            </div>
+            <button id="seed" title="Edit match seed" aria-label="Edit match seed"></button>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <section class="card colonies">
+          <div class="bar">
+            <h2>Colonies</h2>
+            <div id="bank"></div>
+          </div>
+          <div id="colonies"></div>
+        </section>
+        <section class="card log">
+          <div class="bar">
+            <h2>Turn log</h2>
+            <button id="history" class="text-btn">Full log</button>
+          </div>
+          <div id="entries"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="dialog" aria-labelledby="title">
+      <div class="bar">
+        <h2 id="title"></h2>
+        <button id="close" class="icon-btn" data-icon="close" aria-label="Close"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <noscript>Enable JavaScript to play Buzzengan.</noscript>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

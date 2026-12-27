@@ -1,0 +1,241 @@
+#lobby {
+  width: min(94%, 928px);
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  margin: clamp(20px, 7vh, 85px) auto;
+  box-shadow:
+    0 12px 44px #233c2610,
+    0 3px 2px #2946270c;
+}
+.garden-party {
+  position: relative;
+  overflow: hidden;
+  background: #bbe6d7;
+}
+.garden-party svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.drift {
+  animation: float 3.6s infinite ease-in-out alternate;
+}
+@keyframes float {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
+.room-form {
+  padding: clamp(24px, 4vw, 55px);
+  min-width: 0;
+  align-self: center;
+}
+.room-form p {
+  line-height: 1.5;
+  color: #506556;
+  margin-top: 10px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  color: #407052;
+  font-weight: 950;
+}
+#room-step h1 {
+  font-size: clamp(28px, 3.6vw, 43px);
+  margin: 10px 0 0;
+  letter-spacing: -1.35px;
+}
+#room-step .gold {
+  width: 100%;
+  height: 48px;
+  font-size: 17px;
+  margin-top: 22px;
+}
+#join-form {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+#join-form label {
+  font-size: 15px;
+  font-weight: 850;
+}
+#join-form input {
+  border-radius: 10px;
+  border: 1px solid #bdc9b8;
+  background: #fff;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+#join-form div,
+.invite,
+.seat {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+}
+#room-step .primary {
+  height: 44px;
+  font-size: 15px;
+}
+.room-form .privacy {
+  margin-top: 26px;
+  font-size: 13px;
+  color: #5b695e;
+}
+#room-note:not(:empty),
+#live-note {
+  color: var(--forest);
+  background: #ffedb9;
+  padding: 10px 14px;
+  margin-top: 18px;
+  border-radius: 10px;
+}
+#live-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.invite {
+  margin: 20px 0;
+  background: #eff2e7;
+  padding: 8px 8px 8px 16px;
+  border-radius: 13px;
+  justify-content: space-between;
+}
+.invite b {
+  font-size: 18px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+.seat {
+  font-size: 16px;
+  margin-top: 9px;
+}
+.seat svg {
+  background: var(--tint);
+  width: 37px;
+  padding: 2px;
+  border-radius: 50%;
+}
+.seat span {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 750;
+  color: #506556;
+}
+@media (max-width: 1020px) {
+  .spectate nav button:not(.gold) span {
+    display: none;
+  }
+}
+@media (max-width: 810px) {
+  .spectate nav button.gold span {
+    display: none;
+  }
+  .spectate nav button {
+    width: 37px;
+    padding: 0;
+  }
+  .brand {
+    font-size: 25px;
+  }
+  #logo {
+    width: 38px;
+  }
+}
+@media (max-width: 720px) {
+  #lobby {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 14px auto;
+  }
+  .garden-party {
+    height: clamp(120px, 23vh, 190px);
+  }
+  .garden-party svg {
+    height: auto;
+    top: 50%;
+    transform: translateY(-35%);
+  }
+  .room-form {
+    padding: 22px;
+  }
+  #room-step h1 {
+    font-size: 30px;
+  }
+  .room-form .privacy {
+    margin-top: 18px;
+  }
+  #join-form {
+    margin-top: 21px;
+    padding-top: 16px;
+  }
+  #room-step .gold {
+    margin-top: 17px;
+  }
+  .invite b {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  .invite {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 525px) {
+  .solo header .brand,
+  .spectate header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .solo header #logo,
+  .spectate header #logo {
+    display: block;
+    width: 36px;
+  }
+}
+@media (max-width: 390px) {
+  .solo header .modes a,
+  .spectate header .modes a {
+    padding-inline: 5px;
+  }
+  .spectate header nav button {
+    width: 30px;
+  }
+  .solo header #logo,
+  .spectate header #logo {
+    width: 28px;
+  }
+  .room-form {
+    padding: 18px;
+  }
+  #room-step .primary {
+    padding: 0 11px;
+  }
+}
+@media (max-width: 355px) {
+  .spectate header .brand {
+    display: none;
+  }
+  .online header #new-game {
+    width: auto;
+    padding: 0 5px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    animation: none;
+  }
+}

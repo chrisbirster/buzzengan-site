@@ -1,0 +1,138 @@
+.setup-you {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.setup-you > svg {
+  width: 55px;
+  transform: rotate(-10deg);
+}
+.setup-you h3 {
+  margin: 0 0 3px;
+}
+.game-setup .panel {
+  gap: 12px;
+}
+.setup-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  background: #f2f5e9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+.setup-preview > div + div {
+  border-left: 1px solid #d7e0cd;
+}
+.setup-preview small {
+  display: block;
+  color: #566858;
+  font-weight: 750;
+}
+.setup-preview b {
+  display: block;
+  font-weight: 900;
+  font-size: 15px;
+}
+.setup-preview p {
+  grid-column: 1/-1;
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid #d7e0cd;
+  font-size: 13px;
+}
+.setup-bot {
+  display: grid;
+  grid-template-columns: 1fr 42%;
+  gap: 0 10px;
+  align-items: center;
+}
+.setup-bot label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.setup-symbol {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 2px solid;
+  border-radius: 50%;
+}
+.setup-symbol svg {
+  width: 95%;
+}
+.setup-bot select {
+  margin-top: 0;
+}
+.setup-bot p {
+  font-size: 13px;
+  grid-column: 1/-1;
+  margin-left: 41px;
+}
+.game-setup .split {
+  font-size: 13px;
+  gap: 18px;
+}
+.game-setup .split span {
+  max-width: 30ch;
+}
+.game-setup .split button {
+  font-size: 15px;
+}
+.setup-error:not(:empty) {
+  color: #ab3324;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.play-guide table {
+  margin: 0;
+  font-size: 13px;
+}
+.play-guide tbody tr:first-child {
+  background: none;
+  font-weight: inherit;
+}
+.play-guide details {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.play-guide details table {
+  margin-top: 8px;
+}
+@media (max-width: 510px) {
+  .setup-preview {
+    padding: 8px 3px;
+  }
+  .setup-preview b,
+  .setup-bot label {
+    font-size: 14px;
+  }
+  .setup-preview small,
+  .setup-preview p {
+    font-size: 12px;
+  }
+  .setup-bot {
+    grid-template-columns: minmax(108px, 1fr) minmax(134px, 1fr);
+    row-gap: 4px;
+  }
+  .setup-bot p {
+    margin-left: 0;
+  }
+  .game-setup .split {
+    gap: 9px;
+  }
+  .game-setup .split button {
+    padding-inline: 10px;
+  }
+  .setup-you > svg {
+    width: 40px;
+  }
+  .play-guide td,
+  .play-guide th {
+    padding-inline: 3px;
+  }
+}

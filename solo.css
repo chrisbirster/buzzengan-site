@@ -1,0 +1,402 @@
+.modes {
+  display: flex;
+  padding: 4px;
+  gap: 3px;
+  background: #102e26;
+  border: 1px solid #ffffff21;
+  border-radius: 12px;
+}
+.modes a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 15px;
+  height: 34px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 850;
+  font-size: 14px;
+  color: #dcebdd;
+}
+.modes a:hover {
+  background: #ffffff13;
+}
+.modes a[aria-current] {
+  background: #fcf7df;
+  box-shadow: 0 1px 4px #122c20;
+  color: var(--ink);
+}
+#new-game {
+  margin-left: auto;
+}
+#whose-turn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: var(--deep);
+  background: var(--tint);
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+#whose-turn:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#command {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  background: var(--paper);
+  min-height: 103px;
+  flex: none;
+}
+.turn-art {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fffae2, #ffeb9b);
+  flex: none;
+  border: 1px solid #eccc6d;
+  color: #96550d;
+  box-shadow: inset 0 0 0 4px #fffce266;
+}
+.turn-art svg.art {
+  width: 46px;
+}
+.turn-text {
+  flex: auto;
+}
+.turn-text h3 {
+  font-size: clamp(19px, 1.65vw, 25px);
+  margin-bottom: 5px;
+}
+.turn-text p {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: #4d6558;
+  text-wrap: pretty;
+}
+.turn-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.turn-actions button {
+  height: 43px;
+}
+.turn-actions .secondary {
+  border: 1px solid #c9d4c2;
+}
+.turn-actions .count {
+  width: 43px;
+  padding: 0;
+  font-size: 19px;
+}
+.opening-tips {
+  display: grid;
+}
+.opening-tips > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+}
+.opening-tips > div + div {
+  border-top: 1px solid var(--line);
+}
+.opening-tips p {
+  font-size: 14px;
+  color: #52665b;
+}
+.opening-tips b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 900;
+}
+.opening-tips svg {
+  width: 33px;
+  color: #a95a2d;
+}
+#save-note {
+  font-size: 13px;
+  padding: 0 12px 10px;
+  color: #9c3619;
+  background: var(--paper);
+}
+.list-choice {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  gap: 10px;
+  height: auto;
+  min-height: 56px;
+  padding: 10px 14px;
+  white-space: normal;
+  line-height: 1.3;
+  border: 1px solid #ced7c7;
+  background: #f8f9ef;
+}
+.list-choice b {
+  text-align: right;
+  white-space: nowrap;
+}
+.list-choice small {
+  display: block;
+  font-weight: 650;
+  margin-top: 3px;
+  color: #537364;
+}
+.land-list {
+  gap: 9px;
+}
+.zoom-crop {
+  overflow: auto;
+  border-radius: 14px;
+  background: #ffde77;
+  border: 1px solid #eaba4e;
+}
+.zoom-crop svg {
+  width: 100%;
+  height: auto;
+}
+.solo .colony.you small {
+  font-weight: 950;
+  color: var(--deep);
+}
+.solo .colony.you .portrait {
+  background: var(--tone);
+}
+.solo .colony.you .now {
+  display: none;
+}
+.solo.expanded #command {
+  padding-inline: max(20px, 10vw);
+}
+.solo.expanded .field {
+  overflow: auto;
+}
+.solo.expanded #map {
+  width: min(100%, max(440px, calc((100dvh - 195px) * 1.70967)));
+  max-width: 100%;
+}
+@media (min-width: 1021px) and (max-width: 1220px) {
+  #command {
+    padding: 12px;
+    gap: 11px;
+  }
+  .turn-art {
+    width: 50px;
+  }
+  .turn-actions {
+    gap: 5px;
+  }
+  .turn-actions button {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 1060px) {
+  .modes a {
+    padding-inline: 10px;
+  }
+  .spectate header .wrap {
+    gap: 10px;
+  }
+  .spectate nav {
+    gap: 6px;
+  }
+  .spectate nav button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .spectate nav button:not(.gold) span {
+    display: none;
+  }
+  .spectate .brand {
+    font-size: 24px;
+  }
+  .spectate #logo {
+    width: 36px;
+  }
+  .turn-actions {
+    gap: 7px;
+  }
+}
+@media (max-width: 740px) {
+  .spectate nav button.gold span {
+    display: none;
+  }
+  .spectate nav button {
+    padding: 0;
+    width: 35px;
+  }
+  .modes {
+    padding: 3px;
+    gap: 1px;
+  }
+  .modes a {
+    font-size: 13px;
+    padding: 0 9px;
+    height: 31px;
+  }
+  #new-game {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .solo #command,
+  .solo.expanded #command {
+    min-height: 0;
+    flex-wrap: wrap;
+    padding: 14px 16px 16px;
+    gap: 12px;
+  }
+  .turn-art {
+    width: 46px;
+  }
+  .turn-art svg.art {
+    width: 36px;
+  }
+  .turn-text {
+    width: calc(100% - 62px);
+  }
+  .turn-text h3 {
+    font-size: 19px;
+  }
+  .turn-text p {
+    font-size: 13px;
+  }
+  .turn-actions {
+    width: 100%;
+    justify-content: center;
+  }
+  .turn-actions button {
+    flex: 1;
+  }
+  .turn-actions .count {
+    flex: 1;
+  }
+  .solo.expanded #map {
+    width: min(100%, max(305px, calc((100dvh - 220px) * 1.70967)));
+  }
+  .opening-tips > div {
+    padding: 10px 0;
+  }
+}
+@media (max-width: 610px) {
+  header .wrap {
+    gap: 7px;
+    justify-content: space-between;
+  }
+  .brand,
+  .spectate .brand {
+    font-size: 21px;
+    gap: 4px;
+  }
+  #logo,
+  .spectate #logo {
+    width: 28px;
+  }
+  .modes a {
+    font-size: 12px;
+    height: 28px;
+    padding: 0 7px;
+  }
+  .spectate nav {
+    margin-left: 0;
+    gap: 4px;
+  }
+  #new-game {
+    font-size: 12px;
+    height: 34px;
+    padding: 0 8px;
+    margin-left: 0;
+  }
+  #new-game svg {
+    display: none;
+  }
+  #whose-turn {
+    font-size: 12px;
+    padding: 5px 8px;
+    gap: 4px;
+  }
+  .spectate nav button {
+    width: 31px;
+    height: 33px;
+  }
+}
+@media (max-width: 460px) {
+  .spectate .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .spectate #logo {
+    display: block;
+    width: 38px;
+  }
+  .spectate nav button {
+    width: 34px;
+  }
+  .solo .brand {
+    font-size: 19px;
+  }
+  .solo #logo {
+    display: block;
+  }
+  .solo header .wrap,
+  .spectate header .wrap {
+    gap: 3px;
+  }
+}
+@media (max-width: 375px) {
+  .solo #logo {
+    display: none;
+  }
+  .modes a {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .solo .brand {
+    font-size: 17px;
+  }
+  #new-game {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+  #whose-turn:before {
+    display: none;
+  }
+  .turn-actions button {
+    font-size: 14px;
+    padding: 0 9px;
+  }
+}
+@media (max-width: 340px) {
+  #new-game {
+    font-size: 0;
+    width: 35px;
+    gap: 0;
+    padding: 0;
+  }
+  #new-game svg {
+    display: block;
+  }
+  .solo h1 {
+    font-size: 16px;
+  }
+}
